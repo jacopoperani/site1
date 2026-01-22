@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  
+  <!-- ./ vuol dire qui, / vuol dire cerca su disco, ../ va alla cartella prima-->
+  
+  <!-- var, let, const pippo = "blue"  dare un nome ad una variabile in js
+  con = quello che c'è a sinistra è associato a quello che c'è a destra -->
+  
+  <!-- le funzioni servono per raggruppare codice riutilizzabile -->
+  
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://assets.incode.it/gsap-business/minified/SplitText.min.js"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js" integrity="sha512-uOtp2vx2X/5+tLBEf5UoQyqwAkFZJBM5XwGa7BfXDnWR+wdpRvlSVzaIVcRe3tGNsStu6UMDCeXKEnr4IBT8gA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+  
+  
+  <style>
+    
+    #hero {
+      background-color: #8029FF;
+    }
+    
+    section .title{
+      font-size: 10vw;
+      font-family: "DM Serif Text", serif;
+    }
+    #section1 .title{
+      font-size: 5vw;
+      color: violet;
+    }
+    
+    #section2 .title{
+      font-size: 5vw;
+      font-family: "Montserrat", sans-serif;
+    }
+    
+    #section3 .title{
+      font-size: 3vw;
+      font-family: "Source Code Pro", monospace;
+    }
+    #mioDiv {
+      background-color: yellow;
+    }
+    
+    #section1-bg {
+      background-image: url("immagini/1.jpeg");
+    }
+    
+    #section2-bg {
+      background-image: url("immagini/2.jpeg");
+    }
+    
+    #section3-bg {
+      background-image: url("immagini/3.jpeg");
+    }
+    
+  </style>
+</head>
+
+<body>
+  <main>
+    <section section id="hero" class="h-screen flex items-center justify-center border-solid border-2 border-black">
+      <div id="lottie-animation" class="h-screen"></div>
+      <script>
+        var animation = lottie.loadAnimation({
+          container: document.getElementById('lottie-animation'), // è il div dove voglio mettere l'animazionee getelementById vuol dire prendi l'elemento con questo id
+          renderer: 'svg',
+          path: './animation1.json', // è il percorso del file json dell'animazione
+          loop: true,
+          autoplay: true,
+        });
+      </script>
+    </section>
+    
+    <section id="section1" class="relative h-screen flex items-center justify-center overflow-hidden"> <!--border-solid border-2 border-black -->
+      <!-- LAYER DI SFONDO -->
+      <!-- <div
+      id="section1-bg"
+      class="absolute inset-0 bg-[url('immagini/1.jpeg')] bg-cover bg-center"
+      ></div> -->
+      <div id="section1-bg" class="absolute inset-0 bg-cover bg-center"></div>
+      
+      <!-- TESTO SOPRA -->
+      <div class="title font-bold text-center leading-snug relative z-10">
+        <div>La miglior vendetta? La felicità</div>
+        <div id="mioDiv">Non c'è niente che faccia più impazzire</div>
+        <div class="text-red-500">la gente che vederti felice...</div>
+      </div>
+    </section>
+    
+    <section id="section2" class="relative h-screen flex items-center justify-center overflow-hidden">>
+      
+      <div id="section2-bg" class="absolute inset-0 bg-cover bg-center"></div>
+      
+      <div class="title font-bold text-center leading-normal">
+        <div>ciao, prova font</div>
+        <div>e se funziona tutto</div>
+      </div>
+    </section>
+    
+    <section id="section3" class="relative h-screen flex items-center justify-center overflow-hidden">>
+      <div id="section3-bg" class="absolute inset-0 bg-cover bg-center"></div>
+      <div class="title font-bold text-center leading-snug">
+        <div>il testo si adatta allo stile tipografico scelto</div>
+        <div>si, allora è</div>
+        <div>ok!!!!</div>
+      </div>
+    </section>
+    
+    <section id="section4" class="relative h-screen flex items-center justify-center overflow-hidden">>
+      <div class="title font-bold text-center leading-snug">
+        <div>ciaooooo</div>
+        <div>ok</div>
+        <div>....</div>
+      </div>
+    </section>
+  </main>
+  
+  <script>
+    // esempo con animazioni singole per sezione
+    // gsap.from("#section1 .title div",{ y: 200, opacity: 0, duration: 0.5, stagger: 0.05 });
+    // gsap.from("#section2 .title, #section3 .title",{ y: 500, opacity: 0, duration: 1,});
+    
+    gsap.fromTo(
+    "#section1-bg",
+    { 
+      scale: 1.3   // parte più grande (zoommata)
+    },
+    {
+      scale: 1,    // torna alla dimensione normale
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#section1",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+        // markers: true, // se vuoi vederli per debug
+        // niente pin qui: lo hai già sull’animazione del testo
+      }
+    }
+    );
+    
+    // esempio con SplitText, vediamo nella prossima lezione, se leggi lascia un commento sul google doc :-) 
+    gsap.registerPlugin(SplitText);
+    const split1 = new SplitText("#section1 .title", {type:"lines,words,chars"}); //definisco la funzione
+    //gsap.from(split1.words, { 
+    gsap.from(split1.lines, { 
+      y: 200, 
+      opacity: 0, 
+      duration: 0.5, 
+      stagger: 0.05,
+      ease: "back.out",
+      scrollTrigger: {
+        trigger: "#section1",
+        // start: "top center",
+        // end: "bottom center",
+        scrub: true,
+        markers: true,
+        pin: true,
+      }
+    });
+    
+    gsap.fromTo(
+    "#section2-bg",
+    { 
+      scale: 1.6   // parte più grande (zoommata)
+    },
+    {
+      scale: 1,    // torna alla dimensione normale
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#section1",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        // markers: true, // se vuoi vederli per debug
+        // niente pin qui: lo hai già sull’animazione del testo
+      }
+    }
+    );
+    
+    // gsap.registerPlugin(SplitText);
+    // const split2 = new SplitText("#section2 .title", {type:"lines,words,chars"});
+    // //gsap.from(split2.words, { 
+    // gsap.from(split2.lines, { 
+    //   x: -500, 
+    //   opacity: 0, 
+    //   rotate: 30,
+    //   scale: 0.5,
+    //   duration: 0.5, 
+    //   stagger: 0.1,
+    //   ease: "power4.out",
+    //   scrollTrigger: {  
+    //     trigger: "#section2",
+    //     // posso cambiare il punto di START END con numeri, percentuali o parole chiave
+    //     // start: "top center",
+    //     // end: "bottom center",
+    //     scrub: true,
+    //     markers: true,
+    //     pin: true,
+    //   }
+    // });
+    
+    gsap.registerPlugin(SplitText);
+    const split3 = new SplitText("#section3 .title", {type:"lines,words,chars"});
+    //gsap.from(split3.words, { 
+    gsap.from(split3.lines, { 
+      scale: 0.5,
+      opacity: 0,
+      duration: 0.5, 
+      stagger: 0.05,
+      ease: "elastic.out(1, 0.6)",
+      scrollTrigger: {
+        trigger: "#section3",
+        // start: "top center",
+        // end: "bottom center",
+        scrub: true,
+        markers: true,
+        pin: true,
+      }
+    });
+    
+    let tl4 = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#section4",
+        // start: "top center",
+        // end: "bottom center",
+        scrub: true,
+        markers: true,
+        pin: true,
+      }
+    });
+    
+    let tl2 = gsap.timeline({
+      paused: true,
+      scrollTrigger: {
+        trigger: "#section2",
+        // start: "top top",
+        // end: "bottom top",
+        scrub: true,
+        pin: true,
+        markers: true,
+      }
+    });
+    tl2.from("#section2 .title",{ x: -800,opacity: 0, duration: 1,})
+    .to("#section2 .title",{ scale: 1.5, duration: 1,})
+    .to("#section2 .title",{ x: 1200, rotation: 30, duration: 1}, "-=0.5");
+    
+    
+    //     // la funzione qua sotto si dice arrow function
+    // const name = (a,b) => {
+    //   return a + b;
+    // }    
+    
+    // posso cambiare il punto di START END con numeri, percentuali o parole chiave
+    
+    
+  </script> 
+</body>
+</html>
+
